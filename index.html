@@ -90,7 +90,22 @@
             <p style="color: #fff;">The world rewards mediocrity. We reward output. V.O.I.D. is not a brand. It is a Bio-Digital Prestige Protocol. You cannot buy our gear. You have to earn it.</p>
             
             <!-- GOOGLE FORM LINK GOES HERE -->
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJIVw9PDUHhmGQS9cdPvBl6yWL2MpFJWpRo5uR6QccMczWaQ/viewform?usp=publish-editor" class="btn" target="_blank">Initiate Discipline Synchronization</a>
+            <a href="<!-- THE GATEKEEPER SECTION -->
+<div id="gatekeeper-section" style="margin-top: 25px; border-top: 1px solid #333; padding-top: 15px;">
+    <p style="color: #555; font-size: 0.9em; margin-bottom: 10px;">> VERIFICATION REQUIRED</p>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="text" id="access-input" placeholder="ENTER ACCESS KEY" autocomplete="off" style="background: #050505; border: 1px solid #333; color: #fff; padding: 8px 12px; font-family: monospace; outline: none; text-transform: uppercase; width: 60%; letter-spacing: 2px;">
+        <button onclick="verifyAccess()" style="background: transparent; border: 1px solid #00ffcc; color: #00ffcc; padding: 8px 15px; font-family: monospace; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;">Verify</button>
+    </div>
+    <p id="error-msg" style="color: #ff003c; display: none; margin-top: 10px; font-size: 0.9em;">> [!] ACCESS DENIED. INVALID OPERATIVE KEY.</p>
+</div>
+
+<!-- THE CLASSIFIED DATA (HIDDEN INITIALLY) -->
+<div id="classified-data" style="display: none; margin-top: 25px; border-top: 1px solid #00ffcc; padding-top: 15px;">
+    <p style="color: #00ffcc; margin-bottom: 15px;">> ACCESS GRANTED. WELCOME TO THE V.O.I.D.</p>
+    <!-- APNA GOOGLE FORM LINK NEECHE '#' KI JAGAH DAALO -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJIVw9PDUHhmGQS9cdPvBl6yWL2MpFJWpRo5uR6QccMczWaQ/viewform?usp=dialog" target="_blank" style="background: #fff; color: #000; padding: 10px 20px; font-family: monospace; font-weight: bold; text-decoration: none; display: inline-block; cursor: pointer;">INITIATE DISCIPLINE SYNCHRONIZATION</a>
+</div>" class="btn" target="_blank">Initiate Discipline Synchronization</a>
         </div>
     </div>
 
@@ -120,6 +135,33 @@
             }
         }
         setTimeout(typeLogs, 800);
+        // GATEKEEPER LOGIC
+function verifyAccess() {
+    const input = document.getElementById('access-input').value.trim().toUpperCase();
+    const errorMsg = document.getElementById('error-msg');
+    const gatekeeper = document.getElementById('gatekeeper-section');
+    const classified = document.getElementById('classified-data');
+
+    // TUMHARI SECRET KEY YAHAN HAI (Tu isko badal sakta hai)
+    const SECRET_KEY = "VOID2026"; 
+
+    if (input === SECRET_KEY) {
+        gatekeeper.style.display = "none";
+        classified.style.display = "block";
+    } else {
+        errorMsg.style.display = "block";
+        document.getElementById('access-input').value = ""; // Input saaf kar dega
+        setTimeout(() => { errorMsg.style.display = "none"; }, 2000); // 2 second baad error gayab
+    }
+}
+
+// Enter button dabane par bhi kaam kare
+document.getElementById("access-input").addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    verifyAccess();
+  }
+});
     </script>
 </body>
 </html>
