@@ -3,177 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>V.O.I.D. // Ego Drip System</title>
+    <title>EGO DRIP // V.O.I.D.</title>
     <style>
-        body { 
-            background-color: #050505; 
-            color: #00ffff; /* Shadow Protocol Cyan */
-            font-family: 'Courier New', Courier, monospace; 
-            margin: 0; 
-            padding: 20px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
+        /* CSS: Core Aesthetics & Mobile Responsiveness */
+        :root {
+            --theme-color: #00ffcc; /* Default Shadow Protocol */
+            --bg-color: #050505;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--theme-color);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             min-height: 100vh;
+            margin: 0;
+            padding: 20px;
             box-sizing: border-box;
+            transition: color 0.5s ease;
         }
-        .terminal-box { 
-            text-align: left; 
-            max-width: 600px; 
-            width: 100%; 
-            border: 1px solid #333; 
-            padding: 30px; 
-            box-shadow: 0 0 25px rgba(0, 255, 255, 0.05); 
+        #terminal-box {
+            border: 1px solid var(--theme-color);
+            padding: 25px;
+            width: 100%;
+            max-width: 650px; /* Fits laptop and shrinks for mobile */
             background: rgba(0, 0, 0, 0.8);
-            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
         }
-        h1 { 
-            color: #ff003c; /* Blood Moon Red */ 
-            font-size: 1.5rem; 
-            text-transform: uppercase; 
-            letter-spacing: 2px;
+        h1 {
+            font-size: 1.5em;
             margin-top: 0;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid var(--theme-color);
             padding-bottom: 10px;
+            text-transform: uppercase;
         }
-        .purple-accent { color: #b026ff; /* Cyberpunk Void */ }
-        p { line-height: 1.6; font-size: 0.95rem; }
-        .btn { 
-            background: transparent; 
-            border: 1px solid #00ffff; 
-            color: #00ffff; 
-            padding: 12px 24px; 
-            cursor: pointer; 
-            font-family: inherit; 
-            margin-top: 25px; 
-            transition: all 0.3s ease; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-            text-decoration: none; 
-            display: block;
-            text-align: center;
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--theme-color);
+            color: var(--theme-color);
+            padding: 5px 10px;
+            margin-right: 5px;
+            margin-top: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        .theme-btn:hover {
+            background: var(--theme-color);
+            color: #000;
+        }
+        input[type="text"] {
+            background: #000;
+            border: 1px solid var(--theme-color);
+            color: #fff;
+            padding: 10px;
+            font-family: inherit;
+            width: calc(100% - 100px);
+            max-width: 200px;
+            text-transform: uppercase;
+            outline: none;
+        }
+        .action-btn {
+            background: var(--theme-color);
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            font-family: inherit;
             font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
         }
-        .btn:hover { 
-            background: #00ffff; 
-            color: #000; 
-            box-shadow: 0 0 20px #00ffff; 
+        .form-link-btn {
+            background: #fff;
+            color: #000;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 15px;
+            border: 1px solid #fff;
         }
-        #logs { 
-            min-height: 120px; 
-            margin-bottom: 15px; 
-            font-size: 0.9rem;
+        
+        /* Mobile Matrix: Auto-adjust for small screens */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.2em; }
+            #terminal-box { padding: 15px; }
+            .theme-btn { display: block; margin-bottom: 5px; width: 100%; }
+            input[type="text"] { width: 60%; }
         }
-        .cursor { 
-            display: inline-block; 
-            width: 8px; 
-            height: 15px; 
-            background: #00ffff; 
-            animation: blink 1s step-end infinite; 
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-        #action-area { display: none; }
     </style>
 </head>
 <body>
-    <div class="terminal-box">
-        <h1>EGO DRIP SYSTEM // V.O.I.D.</h1>
-        <div id="logs"></div><span class="cursor"></span>
-        
-        <div id="action-area">
-            <p><strong>AESTHETICS [PRO]:</strong><br>
-            > <span style="color:#00ffff;">Shadow Protocol</span><br>
-            > <span style="color:#ff003c;">Blood Moon</span><br>
-            > <span class="purple-accent">Cyberpunk Void</span></p>
-            
-            <p style="color: #fff;">The world rewards mediocrity. We reward output. V.O.I.D. is not a brand. It is a Bio-Digital Prestige Protocol. You cannot buy our gear. You have to earn it.</p>
-            
-            <!-- GOOGLE FORM LINK GOES HERE -->
-            <a href="<!-- THE GATEKEEPER SECTION -->
-<div id="gatekeeper-section" style="margin-top: 25px; border-top: 1px solid #333; padding-top: 15px;">
-    <p style="color: #555; font-size: 0.9em; margin-bottom: 10px;">> VERIFICATION REQUIRED</p>
-    <div style="display: flex; gap: 10px; align-items: center;">
-        <input type="text" id="access-input" placeholder="ENTER ACCESS KEY" autocomplete="off" style="background: #050505; border: 1px solid #333; color: #fff; padding: 8px 12px; font-family: monospace; outline: none; text-transform: uppercase; width: 60%; letter-spacing: 2px;">
-        <button onclick="verifyAccess()" style="background: transparent; border: 1px solid #00ffcc; color: #00ffcc; padding: 8px 15px; font-family: monospace; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;">Verify</button>
-    </div>
-    <p id="error-msg" style="color: #ff003c; display: none; margin-top: 10px; font-size: 0.9em;">> [!] ACCESS DENIED. INVALID OPERATIVE KEY.</p>
-</div>
 
-<!-- THE CLASSIFIED DATA (HIDDEN INITIALLY) -->
-<div id="classified-data" style="display: none; margin-top: 25px; border-top: 1px solid #00ffcc; padding-top: 15px;">
-    <p style="color: #00ffcc; margin-bottom: 15px;">> ACCESS GRANTED. WELCOME TO THE V.O.I.D.</p>
-    <!-- APNA GOOGLE FORM LINK NEECHE '#' KI JAGAH DAALO -->
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJIVw9PDUHhmGQS9cdPvBl6yWL2MpFJWpRo5uR6QccMczWaQ/viewform?usp=dialog" target="_blank" style="background: #fff; color: #000; padding: 10px 20px; font-family: monospace; font-weight: bold; text-decoration: none; display: inline-block; cursor: pointer;">INITIATE DISCIPLINE SYNCHRONIZATION</a>
-</div>" <a href="TUMHARA_GOOGLE_FORM_LINK_YAHAN_AAYEGA" class="btn" target="_blank" style="background: #fff; color: #000; padding: 10px 20px; font-family: monospace; font-weight: bold; text-decoration: none; display: inline-block; cursor: pointer; text-transform: uppercase;">Initiate Discipline Synchronization</a></a>
+    <div id="terminal-box">
+        <h1 id="sys-title">EGO DRIP SYSTEM // V.O.I.D.</h1>
+        
+        <div id="boot-sequence">
+            <p>> INITIALIZING...</p>
+            <p>> SYSTEM LOADED.</p>
+            <p>> AWAITING OPERATIVE OVERRIDE.</p>
+        </div>
+
+        <!-- ADVANCED FEATURE: THEME SWITCHER -->
+        <div style="margin-top: 20px; border-top: 1px dotted var(--theme-color); padding-top: 15px;">
+            <p style="font-size: 0.9em;">> SELECT AESTHETIC PROTOCOL:</p>
+            <button class="theme-btn" onclick="changeTheme('#00ffcc', '0px 0px 15px rgba(0,255,204,0.2)')">Shadow (Cyan)</button>
+            <button class="theme-btn" onclick="changeTheme('#ff003c', '0px 0px 15px rgba(255,0,60,0.2)')">Blood Moon (Red)</button>
+            <button class="theme-btn" onclick="changeTheme('#b800ff', '0px 0px 15px rgba(184,0,255,0.2)')">Cyberpunk (Purple)</button>
+        </div>
+
+        <!-- GATEKEEPER SYSTEM -->
+        <div id="gatekeeper" style="margin-top: 25px;">
+            <p>> VERIFICATION REQUIRED</p>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="access-key" placeholder="ENTER KEY" autocomplete="off">
+                <button class="action-btn" onclick="verifyOperative()">VERIFY</button>
+            </div>
+            <p id="error-msg" style="color: #ff003c; display: none; margin-top: 10px;">> [!] ACCESS DENIED.</p>
+        </div>
+
+        <!-- CLASSIFIED AREA (HIDDEN INITIALLY) -->
+        <div id="classified-area" style="display: none; margin-top: 25px; border-top: 1px solid var(--theme-color); padding-top: 15px;">
+            <p>> ACCESS GRANTED. WELCOME OPERATIVE.</p>
+            <p style="font-size: 0.8em; color: #ccc;">The world rewards mediocrity. We reward output.</p>
+            
+            <!-- GOOGLE FORM LINK -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJIVw9PDUHhmGQS9cdPvBl6yWL2MpFJWpRo5uR6QccMczWaQ/viewform?usp=dialog" target="_blank" class="form-link-btn">INITIATE DISCIPLINE SYNCHRONIZATION</a>
         </div>
     </div>
 
+    <!-- SYSTEM LOGIC (JAVASCRIPT) -->
     <script>
-        <!-- ========================================== -->
-<!-- V.O.I.D. GATEKEEPER SYSTEM (COMBINED BLOCK) -->
-<!-- ========================================== -->
-
-<!-- 1. THE GATEKEEPER UI -->
-<div id="gatekeeper-section" style="margin-top: 25px; border-top: 1px solid #333; padding-top: 15px;">
-    <p style="color: #555; font-size: 0.9em; margin-bottom: 10px;">> VERIFICATION REQUIRED</p>
-    <div style="display: flex; gap: 10px; align-items: center;">
-        <input type="text" id="access-input" placeholder="ENTER ACCESS KEY" autocomplete="off" style="background: #050505; border: 1px solid #333; color: #fff; padding: 8px 12px; font-family: monospace; outline: none; text-transform: uppercase; width: 60%; letter-spacing: 2px;">
-        <button onclick="window.verifyAccess()" style="background: transparent; border: 1px solid #00ffcc; color: #00ffcc; padding: 8px 15px; font-family: monospace; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;">Verify</button>
-    </div>
-    <p id="error-msg" style="color: #ff003c; display: none; margin-top: 10px; font-size: 0.9em;">> [!] ACCESS DENIED. INVALID OPERATIVE KEY.</p>
-</div>
-
-<!-- 2. THE CLASSIFIED DATA UI (HIDDEN) -->
-<div id="classified-data" style="display: none; margin-top: 25px; border-top: 1px solid #00ffcc; padding-top: 15px;">
-    <p style="color: #00ffcc; margin-bottom: 15px;">> ACCESS GRANTED. WELCOME TO THE V.O.I.D.</p>
-    <!-- YAHAN APNA GOOGLE FORM LINK DAALNA -->
-    <a href="TUMHARA_GOOGLE_FORM_LINK_YAHAN_AAYEGA" target="_blank" style="background: #fff; color: #000; padding: 10px 20px; font-family: monospace; font-weight: bold; text-decoration: none; display: inline-block; cursor: pointer;">INITIATE DISCIPLINE SYNCHRONIZATION</a>
-</div>
-
-<!-- 3. THE LOGIC SCRIPT -->
-<script>
-    window.verifyAccess = function() {
-        const inputElement = document.getElementById('access-input');
-        const errorMsg = document.getElementById('error-msg');
-        const gatekeeper = document.getElementById('gatekeeper-section');
-        const classified = document.getElementById('classified-data');
-
-        // Safety check to prevent the 'null' error
-        if (!inputElement || !errorMsg || !gatekeeper || !classified) {
-            console.error("System Error: HTML elements are missing IDs.");
-            return;
+        // 1. Theme Switcher Logic
+        function changeTheme(color, glow) {
+            document.documentElement.style.setProperty('--theme-color', color);
+            document.getElementById('terminal-box').style.boxShadow = glow;
         }
 
-        const input = inputElement.value.trim().toUpperCase();
-        const SECRET_KEY = "VOID2026"; 
+        // 2. Gatekeeper Logic
+        function verifyOperative() {
+            const inputField = document.getElementById('access-key');
+            const userKey = inputField.value.trim().toUpperCase();
+            
+            // TUMHARA PASSWORD YAHAN HAI
+            const SECRET = "VOID2026";
 
-        if (input === SECRET_KEY) {
-            gatekeeper.style.display = "none";
-            classified.style.display = "block";
-        } else {
-            errorMsg.style.display = "block";
-            inputElement.value = ""; 
-            setTimeout(() => { errorMsg.style.display = "none"; }, 2000); 
+            if (userKey === SECRET) {
+                document.getElementById('gatekeeper').style.display = 'none';
+                document.getElementById('classified-area').style.display = 'block';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+                inputField.value = '';
+                setTimeout(() => {
+                    document.getElementById('error-msg').style.display = 'none';
+                }, 2000);
+            }
         }
-    };
 
-    // Enter Key Support
-    setTimeout(() => {
-        const accessInput = document.getElementById("access-input");
-        if (accessInput) {
-            accessInput.addEventListener("keypress", function(event) {
-              if (event.key === "Enter") {
-                event.preventDefault();
-                window.verifyAccess();
-              }
-            });
-        }
-    }, 500);
-</script>
-<!-- ========================================== -->
+        // 3. Enter Key Trigger
+        document.getElementById('access-key').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifyOperative();
+            }
+        });
     </script>
 </body>
 </html>
-
-
