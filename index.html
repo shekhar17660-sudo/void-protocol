@@ -110,44 +110,68 @@
     </div>
 
     <script>
-        // --- GATEKEEPER LOGIC (BULLETPROOF VERSION) ---
-window.verifyAccess = function() {
-    const inputElement = document.getElementById('access-input');
-    const errorMsg = document.getElementById('error-msg');
-    const gatekeeper = document.getElementById('gatekeeper-section');
-    const classified = document.getElementById('classified-data');
+        <!-- ========================================== -->
+<!-- V.O.I.D. GATEKEEPER SYSTEM (COMBINED BLOCK) -->
+<!-- ========================================== -->
 
-    if (!inputElement || !errorMsg || !gatekeeper || !classified) {
-        console.error("System Error: HTML elements missing.");
-        return;
-    }
+<!-- 1. THE GATEKEEPER UI -->
+<div id="gatekeeper-section" style="margin-top: 25px; border-top: 1px solid #333; padding-top: 15px;">
+    <p style="color: #555; font-size: 0.9em; margin-bottom: 10px;">> VERIFICATION REQUIRED</p>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="text" id="access-input" placeholder="ENTER ACCESS KEY" autocomplete="off" style="background: #050505; border: 1px solid #333; color: #fff; padding: 8px 12px; font-family: monospace; outline: none; text-transform: uppercase; width: 60%; letter-spacing: 2px;">
+        <button onclick="window.verifyAccess()" style="background: transparent; border: 1px solid #00ffcc; color: #00ffcc; padding: 8px 15px; font-family: monospace; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;">Verify</button>
+    </div>
+    <p id="error-msg" style="color: #ff003c; display: none; margin-top: 10px; font-size: 0.9em;">> [!] ACCESS DENIED. INVALID OPERATIVE KEY.</p>
+</div>
 
-    const input = inputElement.value.trim().toUpperCase();
-    const SECRET_KEY = "VOID2026"; 
+<!-- 2. THE CLASSIFIED DATA UI (HIDDEN) -->
+<div id="classified-data" style="display: none; margin-top: 25px; border-top: 1px solid #00ffcc; padding-top: 15px;">
+    <p style="color: #00ffcc; margin-bottom: 15px;">> ACCESS GRANTED. WELCOME TO THE V.O.I.D.</p>
+    <!-- YAHAN APNA GOOGLE FORM LINK DAALNA -->
+    <a href="TUMHARA_GOOGLE_FORM_LINK_YAHAN_AAYEGA" target="_blank" style="background: #fff; color: #000; padding: 10px 20px; font-family: monospace; font-weight: bold; text-decoration: none; display: inline-block; cursor: pointer;">INITIATE DISCIPLINE SYNCHRONIZATION</a>
+</div>
 
-    if (input === SECRET_KEY) {
-        gatekeeper.style.display = "none";
-        classified.style.display = "block";
-    } else {
-        errorMsg.style.display = "block";
-        inputElement.value = ""; 
-        setTimeout(() => { errorMsg.style.display = "none"; }, 2000); 
-    }
-};
+<!-- 3. THE LOGIC SCRIPT -->
+<script>
+    window.verifyAccess = function() {
+        const inputElement = document.getElementById('access-input');
+        const errorMsg = document.getElementById('error-msg');
+        const gatekeeper = document.getElementById('gatekeeper-section');
+        const classified = document.getElementById('classified-data');
 
-// ENTER KEY TRIGGER (Error-free)
-setTimeout(() => {
-    const accessInput = document.getElementById("access-input");
-    if (accessInput) {
-        accessInput.addEventListener("keypress", function(event) {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            window.verifyAccess();
-          }
-        });
-    }
-}, 500);
-// ----------------------------------------------
+        // Safety check to prevent the 'null' error
+        if (!inputElement || !errorMsg || !gatekeeper || !classified) {
+            console.error("System Error: HTML elements are missing IDs.");
+            return;
+        }
+
+        const input = inputElement.value.trim().toUpperCase();
+        const SECRET_KEY = "VOID2026"; 
+
+        if (input === SECRET_KEY) {
+            gatekeeper.style.display = "none";
+            classified.style.display = "block";
+        } else {
+            errorMsg.style.display = "block";
+            inputElement.value = ""; 
+            setTimeout(() => { errorMsg.style.display = "none"; }, 2000); 
+        }
+    };
+
+    // Enter Key Support
+    setTimeout(() => {
+        const accessInput = document.getElementById("access-input");
+        if (accessInput) {
+            accessInput.addEventListener("keypress", function(event) {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                window.verifyAccess();
+              }
+            });
+        }
+    }, 500);
+</script>
+<!-- ========================================== -->
     </script>
 </body>
 </html>
