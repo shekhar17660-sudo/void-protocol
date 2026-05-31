@@ -110,39 +110,19 @@
     </div>
 
     <script>
-        const logs = [
-            "INITIALIZE",
-            "SYSTEM LOGS...",
-            "VERIFYING OPERATIVE CREDENTIALS...",
-            "0%",
-            "LOADING SHADOW PROTOCOL...",
-            "100%",
-            "SYSTEM READY."
-        ];
-        let i = 0;
-        const logElement = document.getElementById('logs');
-        const actionArea = document.getElementById('action-area');
-        const cursor = document.querySelector('.cursor');
-        
-        function typeLogs() {
-            if (i < logs.length) {
-                logElement.innerHTML += '> ' + logs[i] + '<br>';
-                i++;
-                setTimeout(typeLogs, 400); // Speed of typing effect
-            } else {
-                cursor.style.display = 'none';
-                actionArea.style.display = 'block';
-            }
-        }
-        setTimeout(typeLogs, 800);
-        // GATEKEEPER LOGIC
-function verifyAccess() {
-    const input = document.getElementById('access-input').value.trim().toUpperCase();
+        // --- GATEKEEPER LOGIC (BULLETPROOF VERSION) ---
+window.verifyAccess = function() {
+    const inputElement = document.getElementById('access-input');
     const errorMsg = document.getElementById('error-msg');
     const gatekeeper = document.getElementById('gatekeeper-section');
     const classified = document.getElementById('classified-data');
 
-    // TUMHARI SECRET KEY YAHAN HAI (Tu isko badal sakta hai)
+    if (!inputElement || !errorMsg || !gatekeeper || !classified) {
+        console.error("System Error: HTML elements missing.");
+        return;
+    }
+
+    const input = inputElement.value.trim().toUpperCase();
     const SECRET_KEY = "VOID2026"; 
 
     if (input === SECRET_KEY) {
@@ -150,18 +130,24 @@ function verifyAccess() {
         classified.style.display = "block";
     } else {
         errorMsg.style.display = "block";
-        document.getElementById('access-input').value = ""; // Input saaf kar dega
-        setTimeout(() => { errorMsg.style.display = "none"; }, 2000); // 2 second baad error gayab
+        inputElement.value = ""; 
+        setTimeout(() => { errorMsg.style.display = "none"; }, 2000); 
     }
-}
+};
 
-// Enter button dabane par bhi kaam kare
-document.getElementById("access-input").addEventListener("keypress", function(event) {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    verifyAccess();
-  }
-});
+// ENTER KEY TRIGGER (Error-free)
+setTimeout(() => {
+    const accessInput = document.getElementById("access-input");
+    if (accessInput) {
+        accessInput.addEventListener("keypress", function(event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            window.verifyAccess();
+          }
+        });
+    }
+}, 500);
+// ----------------------------------------------
     </script>
 </body>
 </html>
